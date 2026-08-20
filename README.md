@@ -150,11 +150,14 @@ reviewer to check bounds and run the tests.
 | Item | Value |
 | ---- | ----- |
 | Repo | https://github.com/soobiarao14/doorbell-loop |
-| PR with planted bug | (see `evidence/` for the live run) |
-| Workflow file | `.github/workflows/` |
+| PR with planted bug | https://github.com/soobiarao14/doorbell-loop/pull/2 |
+| Workflow file | `.github/workflows/opencode-review.yml` |
+| Automatic review run (`opened`) | https://github.com/soobiarao14/doorbell-loop/actions/runs/32368688488 |
+| Automatic review run (`synchronize`) | https://github.com/soobiarao14/doorbell-loop/actions/runs/32368812095 |
 
-Actual run logs, PR numbers, event types, review text and results are saved
-under `evidence/` after the live demo.
+Real run logs, PR numbers, event types, review text and results are saved
+under `evidence/`. Both live reviews flagged the planted off-by-one bug with
+no prompt typed.
 
 ## Teacher demo (5 minutes)
 
