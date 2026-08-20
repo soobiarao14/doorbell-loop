@@ -1,0 +1,16 @@
+{
+  "name": "doorbell-loop",
+  "version": "1.0.0",
+  "description": "The Doorbell Loop - an event-driven loop that automatically reviews GitHub pull requests. Demo project.",
+  "type": "module",
+  "private": true,
+  "main": "src/doorbell.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
