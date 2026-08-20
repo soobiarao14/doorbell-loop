@@ -1,0 +1,49 @@
+name: opencode-review
+
+# The Doorbell Loop heartbeat: every pull_request event wakes the workflow.
+# No prompt is required - the event itself is the trigger.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # OpenCode GitHub connector: installs opencode on the runner and runs
+      # `opencode github run` against the PR event context. It reads the real
+      # diff, inspects the code and tests, and posts the review on the PR.
+      - name: Run OpenCode review
+        uses: anomalyco/opencode/github@latest
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          model: google/gemini-2.5-flash
+          use_github_token: true
+          prompt: |-
+            You are the Doorbell Loop automated reviewer for this pull request.
+
+            Review this pull request:
+            - Read the REAL diff of this pull request. Do not review from memory.
+            - Inspect the relevant project code and tests: src/doorbell.js and
+              test/doorbell.test.js. Compare the PR branch against main.
+            - Actively hunt for correctness problems: off-by-one errors (a
+              missing "+ 1", a wrong "<" vs "<=", a wrong ">" vs ">="),
+              removed or weakened null/type checks, and incorrect
+              inclusive/exclusive boundary handling.
+            - Run `npm test` and report exactly which tests pass and which
+              tests fail.
+            - Be specific: quote the offending line(s) with file:line,
+              explain why they are wrong, and suggest the one-line fix.
+            - Do NOT blindly approve. If the PR is clean, say so explicitly
+              only after checking the diff and running the tests.
