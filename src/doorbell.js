@@ -77,7 +77,7 @@ export function ringsInWindow(startMs, endMs, ringEveryMs, phaseMs = 0) {
   const lastRing = phaseMs + lastK * ringEveryMs
 
   // Every ring between firstRing and lastRing inclusive is inside the window.
-  return Math.round((lastRing - firstRing) / ringEveryMs) + 1
+  return Math.round((lastRing - firstRing) / ringEveryMs)
 }
 
 /**
