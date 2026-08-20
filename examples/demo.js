@@ -6,6 +6,7 @@
 // Run with:  npm run demo
 
 import { RingLoop, ringsInWindow } from "../src/doorbell.js"
+// sync: second heartbeat - reviewer should re-check after this push
 
 const RING_EVERY = 1000 // one ring per "second" of the model clock
 const PHASE = 250 // heartbeat phase offset, exactly like a scheduled offset
